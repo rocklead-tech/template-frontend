@@ -1,0 +1,99 @@
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 16px;
+}
+.filtros__busca { flex: 1 1 260px; }
+.filtros__situacao { flex: 1 1 200px; }
+.filtros .btn { flex: 1 1 100%; padding-inline: 26px; }
+
+// Ações da linha: quadrados arredondados.
+.btn-icone {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.tabela__nome {
+  font-weight: 700;
+  color: var(--tinta);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+// Celular primeiro: cada linha é um cartão, com o rótulo de cada campo.
+.tabela {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+
+  thead { display: none; }
+  tbody, tr, td { display: block; }
+
+  tr {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--linha);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 2px 5px #14161905;
+  }
+  td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  td[data-rotulo]::before {
+    content: attr(data-rotulo);
+    flex-shrink: 0;
+    color: var(--suave);
+    font-size: .82rem;
+    text-align: left;
+  }
+  td.tabela__acoes { justify-content: flex-end; gap: 8px; padding-top: 10px; }
+}
+
+.paginas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 22px;
+}
+.paginas .paginas__atual { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+
+@media (min-width: 768px) {
+  .filtros { padding: 16px; }
+  .filtros__situacao { flex: 0 0 220px; }
+  .filtros .btn { flex: 0 0 auto; }
+}
+
+// A tabela só cabe ao lado do menu lateral a partir daqui.
+@media (min-width: 992px) {
+  .tabela {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid var(--linha);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 2px 5px #14161905;
+
+    thead { display: table-header-group; }
+    tbody { display: table-row-group; }
+    tr { display: table-row; margin: 0; border: 0; box-shadow: none; }
+    th, td { display: table-cell; padding: .8rem; text-align: left; vertical-align: middle; }
+    th { background: var(--papel); color: var(--suave); font-size: .82rem; }
+    td { border-top: 1px solid var(--linha); }
+    td[data-rotulo]::before { content: none; }
+    td.tabela__acoes { padding-block: .6rem; text-align: right; white-space: nowrap; }
+    td.tabela__acoes > * + * { margin-left: 6px; }
+  }
+}

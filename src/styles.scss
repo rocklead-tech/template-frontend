@@ -1,0 +1,348 @@
+// Estilos globais. Bootstrap e Bootstrap Icons entram pelo angular.json.
+
+/* Fonte servida pelo próprio front: DM Sans (texto e títulos). */
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fontes/dm-sans-v17-latin-regular.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fontes/dm-sans-v17-latin-500.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fontes/dm-sans-v17-latin-600.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fontes/dm-sans-v17-latin-700.woff2') format('woff2'); }
+
+:root {
+  /* Paleta: a tinta é o destaque. Vermelho, âmbar e verde ficam só para estado (erro, aviso, ok). */
+  --tinta: #18191a;
+  --tinta-hover: #383a3d;
+  --suave: #595d62;
+  --linha: #e1e2e4;
+  --papel: #f6f6f7;
+  --fundo-login: #f5f5f6;
+  --rodape: #212327;
+
+  --bs-body-font-family: 'DM Sans', Arial, sans-serif;
+  --bs-body-color: var(--tinta);
+  --bs-secondary-color: var(--suave);
+  --bs-border-color: var(--linha);
+  --bs-border-radius: 10px;
+  --bs-primary: #18191a;
+  --bs-primary-rgb: 24, 25, 26;
+  --bs-primary-bg-subtle: #eeeff0;
+  --bs-primary-text-emphasis: #18191a;
+  --bs-primary-border-subtle: #d3d5d8;
+  --bs-link-color: #26282c;
+  --bs-link-color-rgb: 38, 40, 44;
+  --bs-link-hover-color: #000;
+  --bs-link-hover-color-rgb: 0, 0, 0;
+  --bs-focus-ring-color: rgba(24, 25, 26, .1);
+}
+
+body { overflow-x: clip; }
+
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+
+:is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: min(1240px, 92%);
+  margin: 0 auto;
+}
+
+/* Na área privada quem dá a margem é o conteúdo do layout. */
+.area-privada .wrap {
+  width: 100%;
+  max-width: 1400px;
+}
+
+/* ===== Marca: o projeto novo troca o símbolo (public/imagens/logo.svg) e o nome "Template" nos HTML ===== */
+.marca-nome {
+  font: italic 900 1.65rem/1 Arial, sans-serif;
+  letter-spacing: -.05em;
+  -webkit-text-stroke: .6px;
+  padding-right: 4px;
+}
+
+/* ===== Botões: um principal por área de ação; toque de 44px ===== */
+.btn {
+  --bs-btn-border-radius: 10px;
+  --bs-btn-font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.btn-sm { --bs-btn-border-radius: 10px; }
+.btn-pilula { --bs-btn-border-radius: 999px; padding-inline: 22px; }
+.btn-primary {
+  --bs-btn-bg: var(--tinta);
+  --bs-btn-border-color: var(--tinta);
+  --bs-btn-hover-bg: var(--tinta-hover);
+  --bs-btn-hover-border-color: var(--tinta-hover);
+  --bs-btn-active-bg: #000;
+  --bs-btn-active-border-color: #000;
+  --bs-btn-disabled-bg: #55585b;
+  --bs-btn-disabled-border-color: #55585b;
+  --bs-btn-focus-shadow-rgb: 92, 94, 98;
+}
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-dark {
+  --bs-btn-color: var(--tinta);
+  --bs-btn-border-color: #a6a8ab;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--tinta);
+  --bs-btn-hover-border-color: var(--tinta);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--tinta);
+  --bs-btn-active-border-color: var(--tinta);
+  --bs-btn-disabled-color: var(--suave);
+  --bs-btn-disabled-border-color: #bbb;
+}
+.btn-outline-danger { --bs-btn-color: #b02a37; }
+
+/* ===== Campos: 16px no celular (o iPhone dá zoom abaixo disso) ===== */
+.form-control,
+.form-select {
+  min-height: 44px;
+  border-radius: 10px;
+}
+.form-control:focus:not(.is-invalid),
+.form-select:focus:not(.is-invalid) {
+  border-color: #606265;
+  box-shadow: 0 0 0 3px #191a1b1a;
+}
+.form-label { font-weight: 700; font-size: .9rem; }
+.form-check-input:checked:not(.is-invalid) {
+  background-color: var(--tinta);
+  border-color: var(--tinta);
+}
+.obrigatorio { color: #b02a37; }
+
+@media (max-width: 767.98px) {
+  .form-control,
+  .form-select { font-size: 16px; }
+}
+
+.dropdown-menu { --bs-dropdown-border-radius: 16px; --bs-dropdown-min-width: 215px; }
+.dropdown-item { min-height: 44px; display: flex; align-items: center; }
+.dropdown-item.active,
+.dropdown-item:active { background: var(--tinta); }
+
+/* ===== Peças de tela ===== */
+.cartao {
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+  padding: 20px;
+  background: #fff;
+  box-shadow: 0 2px 5px #14161905;
+}
+
+/* Login, login pelo celular e volta do login: só o cartão, no centro. */
+app-login,
+app-login-celular,
+app-callback {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(12px, 4vw, 40px);
+  background: var(--fundo-login);
+}
+.auth-pagina {
+  width: 100%;
+  max-width: 460px;
+  padding: clamp(22px, 5vw, 40px);
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 22px;
+  box-shadow: 0 12px 36px rgba(24, 25, 26, .05);
+
+  h1 { font-weight: 500; letter-spacing: -.025em; }
+  hr { opacity: .35; }
+  .btn:not(.btn-link) { min-height: 48px; --bs-btn-border-radius: 12px; }
+}
+.auth-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+
+  .marca-nome { font-size: 2.25rem; }
+}
+.auth-voltar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+/* Pílula de situação */
+.pilula {
+  display: inline-flex;
+  align-items: center;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.pilula.ok { background: #e8f6ef; color: #146445; }
+.pilula.atencao { background: #fff4e0; color: #8a5100; }
+.pilula.erro { background: #fdecea; color: #a93226; }
+.pilula.neutra { background: #ececee; color: #45484d; }
+.pilula.ativa { background: var(--tinta); color: #fff; }
+
+/* Estado vazio, erro e serviço fora */
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 48px 20px;
+  color: var(--suave);
+
+  > .bi { font-size: 2.2rem; }
+  b { color: var(--tinta); font-size: 1.05rem; }
+}
+
+/* ===== Avisos e modal ===== */
+.alert { border-radius: 12px; }
+.alert-success { --bs-alert-bg: #edf7f1; --bs-alert-border-color: #cfe8da; }
+.alert-danger { --bs-alert-bg: #fcefed; --bs-alert-border-color: #f3d3cf; }
+.alert-warning { --bs-alert-bg: #fff7e6; --bs-alert-border-color: #f6e2b3; }
+.alert-info { --bs-alert-color: #35373a; --bs-alert-bg: #f1f2f3; --bs-alert-border-color: #dedfe1; }
+.alert-com-icone { display: flex; align-items: flex-start; gap: 10px; }
+.modal-content { --bs-modal-border-radius: 18px; --bs-modal-inner-border-radius: 17px; }
+.modal-escuro { background: rgba(0, 0, 0, .4); }
+.toast-topo { z-index: 2000; max-width: 480px; }
+
+/* ===== Cabeçalho das telas (app-cabecalho-pagina) ===== */
+.cab-pagina {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  padding: 20px 24px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  background: linear-gradient(115deg, #191a1b, #323438);
+  border-radius: 18px;
+}
+.cab-pagina__marca {
+  position: absolute;
+  right: 12px;
+  bottom: -34px;
+  z-index: -1;
+  font-size: 8.5rem;
+  line-height: 1;
+  opacity: .07;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+.cab-pagina__icone {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid #ffffff1f;
+  border-radius: 14px;
+  background: #ffffff12;
+  font-size: 1.5rem;
+}
+.cab-pagina__texto {
+  flex: 1 1 260px;
+  min-width: 0;
+
+  h1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: clamp(1.4rem, 2vw, 1.85rem);
+    overflow-wrap: anywhere;
+  }
+  p { color: #dedfe0; margin: 6px 0 0; font-size: .95rem; }
+}
+.cab-pagina__voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #d3d4d6;
+  font-weight: 700;
+  font-size: .9rem;
+  text-decoration: none;
+
+  &:hover { color: #fff; }
+}
+.cab-pagina__migalha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  color: #d3d4d6;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+
+  a { color: #fff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .bi { font-size: .6rem; }
+}
+.cab-pagina__info { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cab-pagina__info:empty { display: none; }
+.cab-pagina__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  padding: 5px 12px;
+  border: 1px solid #ffffff38;
+  border-radius: 999px;
+  background: #ffffff12;
+  font-size: .8rem;
+
+  .bi { margin-right: 4px; }
+}
+.cab-pagina .pilula.ativa { background: #fff; color: var(--tinta); }
+.cab-pagina__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+
+  .btn-primary {
+    --bs-btn-color: var(--tinta);
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: #fff;
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: #e7e8ea;
+    --bs-btn-hover-border-color: #e7e8ea;
+    --bs-btn-active-color: #000;
+    --bs-btn-active-bg: #ddd;
+    --bs-btn-active-border-color: #ddd;
+  }
+}
+.cab-pagina__acoes:empty { display: none; }
+.cab-pagina :is(a, button):focus-visible { outline-color: #fff; }
+
+@media (max-width: 767.98px) {
+  .cab-pagina { padding: 16px; border-radius: 14px; }
+  .cab-pagina__icone { display: none; }
+}

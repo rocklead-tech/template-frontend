@@ -1,0 +1,63 @@
+<div class="auth-pagina">
+  <div class="text-center mb-3">
+    <div class="auth-marca">
+    <img src="/imagens/logo.svg" alt="" width="56" height="56" />
+    <span class="marca-nome">Template</span>
+  </div>
+    <h1 class="h3">Entrar pelo celular</h1>
+    <p class="text-muted small mb-0">Sem senha: enviamos um código pelo <strong>WhatsApp</strong>.</p>
+  </div>
+
+  <app-mensagem-alerta [(mensagem)]="erro" variante="danger"></app-mensagem-alerta>
+
+  <!-- Etapa 1: nome e celular -->
+  <form *ngIf="etapa === 'dados'" [formGroup]="dados" (ngSubmit)="enviarCodigo()" novalidate>
+    <div class="mb-3">
+      <label class="form-label" for="nome">Seu nome</label>
+      <input id="nome" type="text" class="form-control" formControlName="nome" autocomplete="name"
+             placeholder="Como vamos te chamar" [class.is-invalid]="invalido(dados.controls.nome)" />
+      <app-erro-campo [controle]="dados.controls.nome" [mensagens]="{ required: 'Informe seu nome.' }"></app-erro-campo>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="telefone">Celular com WhatsApp</label>
+      <input id="telefone" type="tel" inputmode="tel" class="form-control" formControlName="telefone" autocomplete="tel"
+             placeholder="(11) 99999-9999" maxlength="20" [class.is-invalid]="invalido(dados.controls.telefone)" />
+      <app-erro-campo [controle]="dados.controls.telefone"></app-erro-campo>
+    </div>
+    <button type="submit" class="btn btn-primary w-100 py-2" [disabled]="enviando || reenviarEm > 0">
+      <span *ngIf="enviando" class="spinner-border spinner-border-sm me-1"></span>
+      <i *ngIf="!enviando" class="bi bi-whatsapp me-1"></i>
+      {{ reenviarEm > 0 ? 'Aguarde ' + reenviarEm + ' s' : 'Receber código no WhatsApp' }}
+    </button>
+    <p class="small text-muted mt-3 mb-0">
+      Ao continuar, você aceita os <a routerLink="/termos-uso" target="_blank">Termos de Uso</a>.
+    </p>
+  </form>
+
+  <!-- Etapa 2: código -->
+  <form *ngIf="etapa === 'codigo'" [formGroup]="formCodigo" (ngSubmit)="entrar()" novalidate>
+    <div class="alert alert-success small py-2" *ngIf="aviso"><i class="bi bi-whatsapp me-1"></i>{{ aviso }}</div>
+    <div class="alert alert-warning small py-2" *ngIf="codigoDev">
+      <strong>[Desenvolvimento]</strong> O WhatsApp não entregou. Código: <code>{{ codigoDev }}</code>
+    </div>
+    <label class="form-label" for="codigo">Código de 6 dígitos</label>
+    <input id="codigo" type="text" class="form-control form-control-lg text-center font-monospace" formControlName="codigo"
+           inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"
+           [class.is-invalid]="invalido(codigo)" />
+    <app-erro-campo [controle]="codigo" [mensagens]="{ pattern: 'O código tem 6 números.', required: 'Informe o código.' }"></app-erro-campo>
+    <button type="submit" class="btn btn-primary w-100 mt-3 py-2" [disabled]="enviando">
+      <span *ngIf="enviando" class="spinner-border spinner-border-sm me-1"></span>Entrar
+    </button>
+    <div class="d-flex justify-content-between align-items-center mt-3 small">
+      <button type="button" class="btn btn-link px-0" (click)="trocarNumero()">Trocar número</button>
+      <button type="button" class="btn btn-link px-0" [disabled]="reenviarEm > 0 || enviando" (click)="enviarCodigo()">
+        {{ reenviarEm > 0 ? 'Reenviar em ' + reenviarEm + ' s' : 'Não chegou? Reenviar código' }}
+      </button>
+    </div>
+  </form>
+
+  <hr class="my-4" />
+  <p class="text-center small text-muted mb-0">
+    Prefere outra forma de entrar? <a routerLink="/auth/login">Voltar às outras formas de entrar</a>
+  </p>
+</div>

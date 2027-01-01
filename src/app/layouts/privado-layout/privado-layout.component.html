@@ -1,0 +1,62 @@
+<div class="area-privada">
+  <header class="topo-app sticky-top">
+    <button type="button" class="topo-app__menu d-md-none" aria-label="Menu" aria-controls="menu-lateral"
+            [attr.aria-expanded]="menuAberto" (click)="alternarMenu()">
+      <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <!-- Marca: o projeto novo troca o símbolo (public/imagens/logo.svg), o nome e o slogan -->
+    <a [routerLink]="rotaInicial" class="topo-app__marca" aria-label="Template, início da área logada">
+      <span class="topo-app__simbolo"><img src="/imagens/logo.svg" alt="" width="24" height="24" /></span>
+      <span class="marca-nome">Template</span>
+    </a>
+    <span class="topo-app__slogan">Troque pela frase do sistema</span>
+
+    <div class="topo-app__usuario">
+      <ng-container *ngIf="sessao$ | async as sessao">
+        <span class="topo-app__nome" [title]="sessao.usuario.email ?? sessao.usuario.nome">
+          <span class="d-none d-sm-inline">{{ sessao.usuario.nome }}</span><span class="d-sm-none">{{ iniciais(sessao.usuario) }}</span>
+        </span>
+        <span class="topo-app__papel" *ngIf="papel(sessao)">{{ papel(sessao) }}</span>
+      </ng-container>
+      <button type="button" class="topo-app__sair" aria-label="Sair" title="Sair" (click)="sair()">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="corpo">
+    <aside id="menu-lateral" class="lateral-app" [class.lateral-app--aberta]="menuAberto">
+      <nav class="links lateral-app__nav" aria-label="Menu principal">
+        <!-- Grupo do menu. Os itens vêm de MENU_PRIVADO (privado-layout.component.ts). -->
+        <p class="lateral-app__grupo">Cadastros</p>
+        <a *ngFor="let item of menu" class="lateral-app__item" [routerLink]="item.rota" routerLinkActive="ativo"
+           ariaCurrentWhenActive="page" (click)="fecharMenu()">
+          <i class="bi" [ngClass]="item.icone" aria-hidden="true"></i><span>{{ item.rotulo }}</span>
+        </a>
+        <!-- Próximos grupos entram aqui: outro <p class="lateral-app__grupo"> seguido dos itens dele. -->
+      </nav>
+      <div class="lateral-app__pe">
+        <a routerLink="/" class="lateral-app__item" (click)="fecharMenu()">
+          <i class="bi bi-house" aria-hidden="true"></i><span>Ir para o site</span>
+        </a>
+      </div>
+    </aside>
+    <div class="lateral-app__fundo d-md-none" *ngIf="menuAberto" aria-hidden="true" (click)="fecharMenu()"></div>
+
+    <main class="conteudo">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <nav class="barra-baixo d-md-none" aria-label="Atalhos">
+    <a *ngFor="let item of menu" class="barra-baixo__item" [routerLink]="item.rota" routerLinkActive="ativo"
+       ariaCurrentWhenActive="page" (click)="fecharMenu()">
+      <i class="bi" [ngClass]="item.icone" aria-hidden="true"></i><span>{{ item.rotulo }}</span>
+    </a>
+    <button type="button" class="barra-baixo__item" aria-controls="menu-lateral" [attr.aria-expanded]="menuAberto"
+            (click)="alternarMenu()">
+      <i class="bi bi-grid" aria-hidden="true"></i><span>Mais</span>
+    </button>
+  </nav>
+</div>

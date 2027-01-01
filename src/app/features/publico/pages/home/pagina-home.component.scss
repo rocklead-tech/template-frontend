@@ -1,0 +1,128 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  padding: 28px 0 32px;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+    letter-spacing: -.045em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+}
+
+.hero__sub {
+  max-width: 520px;
+  margin: 20px 0 26px;
+  color: var(--suave);
+  font-size: 1.1rem;
+}
+
+.hero__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  .btn { min-height: 48px; padding-inline: 24px; --bs-btn-border-radius: 12px; }
+}
+
+.hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  color: var(--tinta);
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover { border-color: var(--tinta); background: var(--fundo-login); }
+}
+
+// Bloco visual no lugar da foto.
+.hero__painel {
+  padding: clamp(24px, 3.5vw, 44px);
+  border-radius: 28px;
+  background: linear-gradient(135deg, #191a1b, #323438);
+  color: #fff;
+
+  h2 { display: flex; gap: 12px; margin: 0 0 20px; font-size: 1.5rem; }
+  ol { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid #ffffff1f;
+    border-radius: 14px;
+    background: #ffffff0f;
+
+    .bi { font-size: 1.4rem; }
+  }
+}
+
+.secao {
+  padding: 40px 0;
+  border-top: 1px solid var(--linha);
+  scroll-margin-top: 90px;
+
+  > h2 { margin-bottom: 22px; }
+}
+
+.pilares {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.pilares__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--papel);
+  font-size: 1.3rem;
+}
+
+.chamada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 28px 24px;
+  border-radius: 22px;
+  background: var(--tinta);
+  color: #fff;
+
+  p { color: #dedfe0; }
+  .btn { min-height: 48px; padding-inline: 24px; }
+}
+
+@media (min-width: 981px) {
+  .hero {
+    grid-template-columns: 1fr .97fr;
+    gap: 56px;
+    padding: 48px 0;
+
+    h1 { text-wrap: wrap; }
+  }
+  .pilares { grid-template-columns: repeat(3, 1fr); }
+  .chamada { padding: 40px 48px; }
+}

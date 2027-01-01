@@ -1,0 +1,50 @@
+<section class="wrap hero">
+  <div class="hero__texto">
+    <h1>Seu sistema começa organizado.</h1>
+    <p class="hero__sub">Diga aqui, em uma ou duas frases, o que a pessoa resolve com este sistema.</p>
+    <div class="hero__botoes">
+      <a *ngIf="sessao$ | async; else semLogin" class="btn btn-primary" [routerLink]="rotaPainel">Ir para o painel</a>
+      <ng-template #semLogin>
+        <a class="btn btn-primary" routerLink="/auth/login">Entrar</a>
+      </ng-template>
+      <a class="btn btn-outline-primary" routerLink="/" fragment="como-funciona">Ver como funciona</a>
+    </div>
+    <div class="hero__chips">
+      <a class="chip" routerLink="/" fragment="como-funciona"><i class="bi bi-shield-check" aria-hidden="true"></i>Acesso seguro</a>
+      <a class="chip" routerLink="/" fragment="como-funciona"><i class="bi bi-phone" aria-hidden="true"></i>No celular</a>
+      <a class="chip" routerLink="/" fragment="como-funciona"><i class="bi bi-layers" aria-hidden="true"></i>Novos módulos</a>
+    </div>
+  </div>
+
+  <div class="hero__painel">
+    <h2><i class="bi bi-flag" aria-hidden="true"></i>Como começar</h2>
+    <ol>
+      <li><i class="bi bi-person-check" aria-hidden="true"></i>Entre com a sua conta.</li>
+      <li><i class="bi bi-grid" aria-hidden="true"></i>Abra o painel.</li>
+      <li><i class="bi bi-plus-circle" aria-hidden="true"></i>Cadastre o primeiro registro.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap secao" id="como-funciona">
+  <h2>Como funciona</h2>
+  <div class="pilares">
+    <article class="cartao" *ngFor="let pilar of pilares">
+      <span class="pilares__icone" aria-hidden="true"><i class="bi" [ngClass]="pilar.icone"></i></span>
+      <h3 class="h5">{{ pilar.titulo }}</h3>
+      <p class="mb-0 text-muted">{{ pilar.texto }}</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="chamada">
+    <div>
+      <h2>Pronto para começar?</h2>
+      <p class="mb-0">Entre com a sua conta e veja o painel.</p>
+    </div>
+    <a class="btn btn-light" [routerLink]="(sessao$ | async) ? rotaPainel : '/auth/login'">
+      {{ (sessao$ | async) ? 'Ir para o painel' : 'Entrar' }}
+    </a>
+  </div>
+</section>

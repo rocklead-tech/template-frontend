@@ -1,0 +1,85 @@
+<div class="site">
+  <header class="topo">
+    <div class="wrap topo__linha">
+      <!-- Marca: o projeto novo troca o símbolo (public/imagens/logo.svg) e o nome -->
+      <a routerLink="/" class="marca" aria-label="Template, página inicial">
+        <img src="/imagens/logo.svg" alt="" width="36" height="36" />
+        <span class="marca-nome">Template</span>
+      </a>
+
+      <nav class="links" aria-label="Menu do site">
+        <a routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="inicioExato" ariaCurrentWhenActive="page">Início</a>
+        <a routerLink="/" fragment="como-funciona">Como funciona</a>
+        <a routerLink="/termos-uso" routerLinkActive="ativo" ariaCurrentWhenActive="page">Termos de uso</a>
+      </nav>
+
+      <div class="topo__acoes">
+        <div class="dropdown" *ngIf="sessao$ | async as sessao; else semLogin">
+          <button class="avatar" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                  [attr.aria-label]="'Minha conta: ' + sessao.usuario.nome" title="Minha conta">
+            <img *ngIf="sessao.usuario.foto; else semFoto" [src]="sessao.usuario.foto" alt="" referrerpolicy="no-referrer" />
+            <ng-template #semFoto>{{ iniciais(sessao.usuario) }}</ng-template>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end menu-usuario">
+            <li><span class="dropdown-item-text fw-bold">{{ sessao.usuario.nome }} {{ sessao.usuario.sobrenome }}</span></li>
+            <li *ngIf="sessao.usuario.email"><span class="dropdown-item-text small text-muted">{{ sessao.usuario.email }}</span></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item" [routerLink]="rotaPainel"><i class="bi bi-grid me-2" aria-hidden="true"></i>Painel</a></li>
+            <li><button type="button" class="dropdown-item" (click)="sair()"><i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Sair</button></li>
+          </ul>
+        </div>
+        <ng-template #semLogin>
+          <a class="btn btn-primary btn-pilula" routerLink="/auth/login">Entrar</a>
+        </ng-template>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <router-outlet></router-outlet>
+    <!-- No celular o rodapé some: os termos ficam aqui -->
+    <p class="termos-cel d-md-none"><a routerLink="/termos-uso">Termos de uso</a></p>
+  </main>
+
+  <footer class="rodape d-none d-md-block">
+    <div class="wrap rodape__area">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h2>O que é o Template</h2>
+          <p class="mb-0">Troque este texto por uma ou duas frases sobre o sistema e para quem ele existe.</p>
+        </div>
+        <div class="col-md-3">
+          <h2>Navegue</h2>
+          <ul>
+            <li><a routerLink="/"><i class="bi bi-house" aria-hidden="true"></i>Início</a></li>
+            <li><a routerLink="/auth/login"><i class="bi bi-person-circle" aria-hidden="true"></i>Entrar</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h2>Links úteis</h2>
+          <ul>
+            <li><a routerLink="/termos-uso"><i class="bi bi-file-text" aria-hidden="true"></i>Termos de uso</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape__copy">&copy; {{ ano }} Template. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <nav class="barra-baixo d-md-none" aria-label="Atalhos">
+    <a class="barra-baixo__item" routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="inicioExato">
+      <i class="bi bi-house" aria-hidden="true"></i><span>Início</span>
+    </a>
+    <a class="barra-baixo__item" routerLink="/" fragment="como-funciona" routerLinkActive="ativo" [routerLinkActiveOptions]="inicioExato">
+      <i class="bi bi-info-circle" aria-hidden="true"></i><span>Como funciona</span>
+    </a>
+    <a *ngIf="sessao$ | async; else atalhoEntrar" class="barra-baixo__item" [routerLink]="rotaPainel">
+      <i class="bi bi-grid" aria-hidden="true"></i><span>Painel</span>
+    </a>
+    <ng-template #atalhoEntrar>
+      <a class="barra-baixo__item" routerLink="/auth/login">
+        <i class="bi bi-person-circle" aria-hidden="true"></i><span>Entrar</span>
+      </a>
+    </ng-template>
+  </nav>
+</div>

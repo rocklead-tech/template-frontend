@@ -1,0 +1,2 @@
+# Scripts de shell rodam no Linux do container: sempre LF (CRLF quebra o #!/bin/sh).
+*.sh text eol=lf

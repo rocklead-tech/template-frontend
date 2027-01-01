@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Símbolo neutro do template: o projeto novo troca este arquivo pelo dele. -->
+  <rect width="64" height="64" rx="15" fill="#18191a"/>
+  <path d="M17 17h30v8.5H36.5V48h-9V25.5H17z" fill="#fff"/>
+</svg>

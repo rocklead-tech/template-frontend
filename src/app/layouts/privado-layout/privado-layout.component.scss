@@ -1,0 +1,227 @@
+// Área privada: topo escuro, menu lateral (gaveta no celular) e barra de baixo no celular.
+.area-privada {
+  --topo-altura: 58px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.topo-app {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--topo-altura);
+  padding-inline: clamp(12px, 1.6vw, 26px);
+  background: var(--tinta);
+  color: #fff;
+  z-index: 1040;
+}
+
+.topo-app__menu,
+.topo-app__sair {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+}
+.topo-app__menu { font-size: 1.6rem; margin-left: -8px; }
+.topo-app__sair {
+  border: 1px solid #c9cacc;
+  font-size: 1.1rem;
+
+  &:hover { background: #fff; color: var(--tinta); }
+}
+
+.topo-app__marca {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  color: #fff;
+  text-decoration: none;
+}
+.topo-app__simbolo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.topo-app__slogan {
+  display: none;
+  margin-left: 4px;
+  padding-left: 14px;
+  border-left: 1px solid #68696a;
+  color: #e4e5e6;
+  font-size: .88rem;
+  font-style: italic;
+}
+
+.topo-app__usuario {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-left: auto;
+}
+.topo-app__nome,
+.topo-app__papel {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.topo-app__nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+  background: #fff;
+  color: var(--tinta);
+}
+.topo-app__papel { background: #424448; }
+
+.corpo {
+  display: flex;
+  flex: 1;
+}
+
+.lateral-app {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 230px;
+  position: sticky;
+  top: var(--topo-altura);
+  height: calc(100vh - var(--topo-altura));
+  height: calc(100dvh - var(--topo-altura));
+  background: #fff;
+  border-right: 1px solid var(--linha);
+}
+.lateral-app__nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 8px;
+}
+.lateral-app__grupo {
+  margin: 0;
+  padding: 12px 12px 8px;
+  color: var(--suave);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+.lateral-app__item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  margin-block: 2px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  color: #414448;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+
+  .bi { width: 18px; font-size: 1rem; text-align: center; }
+  &:hover { background: #f0f1f2; color: var(--tinta); }
+  &.ativo { background: var(--tinta); color: #fff; font-weight: 700; }
+}
+.lateral-app__pe {
+  padding: 8px 8px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--linha);
+}
+
+.conteudo {
+  flex: 1;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  background: var(--papel);
+}
+
+@media (min-width: 1200px) {
+  .topo-app__slogan { display: inline; }
+}
+
+@media (max-width: 767.98px) {
+  .lateral-app {
+    position: fixed;
+    top: var(--topo-altura);
+    bottom: 0;
+    left: 0;
+    z-index: 1045;
+    width: min(280px, 82vw);
+    height: auto;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform .25s ease, visibility .25s;
+  }
+  .lateral-app--aberta {
+    visibility: visible;
+    transform: none;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, .25);
+  }
+  .lateral-app__fundo {
+    position: fixed;
+    inset: var(--topo-altura) 0 0;
+    z-index: 1044;
+    background: rgba(0, 0, 0, .4);
+  }
+  .conteudo { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .topo-app__nome { max-width: 120px; }
+
+  .barra-baixo {
+    display: flex;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1030;
+    padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid var(--linha);
+    box-shadow: 0 -3px 16px #191a1b08;
+  }
+  .barra-baixo__item {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-height: 52px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--suave);
+    font-size: .7rem;
+    text-decoration: none;
+
+    .bi { padding: 1px 13px; border-radius: 12px; font-size: 1.25rem; }
+    &.ativo { color: var(--tinta); font-weight: 700; }
+    &.ativo .bi { background: #ebebed; }
+  }
+}
+
+@media (max-width: 479.98px) {
+  .topo-app__papel { display: none; }
+  .topo-app__marca .marca-nome { font-size: 1.45rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lateral-app { transition: none; }
+}

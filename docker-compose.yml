@@ -1,0 +1,19 @@
+# Front do Template em container (build de desenvolvimento: usa os endereços locais de src/environments/environment.ts).
+#   docker compose up -d --build      ->  http://localhost:4400
+services:
+  app:
+    build:
+      context: .
+      args:
+        CONFIGURACAO: development
+    image: frontend-template:dev
+    environment:
+      PORT: 8080
+    ports:
+      - '4400:8080'
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped

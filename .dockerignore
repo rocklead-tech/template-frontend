@@ -1,0 +1,17 @@
+node_modules
+npm-debug.log
+dist
+.git
+.gitignore
+README.md
+.angular
+.env
+.env.local
+.env.*.local
+.editorconfig
+.vscode
+.idea
+coverage
+*.swp
+*~
+.DS_Store

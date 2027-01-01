@@ -1,0 +1,128 @@
+<div class="wrap">
+  <app-cabecalho-pagina trilha="Cadastros" icone="bi-box-seam" titulo="Produtos" descricao="O que você cadastrou: busque, edite e controle o que está ativo.">
+    <span info class="cab-pagina__chip" *ngIf="estado === 'pronto'">
+      <i class="bi bi-box-seam" aria-hidden="true"></i><span selo>{{ total }}</span> {{ total === 1 ? 'produto' : 'produtos' }}
+    </span>
+    <a class="btn btn-primary" routerLink="novo"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Novo produto</a>
+  </app-cabecalho-pagina>
+
+  <form class="cartao filtros" [formGroup]="filtros" (ngSubmit)="buscar()" role="search">
+    <div class="filtros__busca">
+      <label class="form-label" for="busca">Buscar</label>
+      <input id="busca" type="search" class="form-control" formControlName="busca" maxlength="120" placeholder="Nome ou código" />
+    </div>
+    <div class="filtros__situacao">
+      <label class="form-label" for="situacao">Situação</label>
+      <select id="situacao" class="form-select" formControlName="situacao" (change)="buscar()">
+        <option value="">Todas as situações</option>
+        <option *ngFor="let s of situacoes" [value]="s">{{ rotulos[s] }}</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Buscar</button>
+  </form>
+
+  <div *ngIf="estado === 'carregando'" class="text-center py-5">
+    <span class="spinner-border text-primary" role="status"><span class="visually-hidden">Carregando os produtos</span></span>
+  </div>
+
+  <div *ngIf="estado === 'fora'" class="estado" role="alert">
+    <i class="bi bi-plug" aria-hidden="true"></i>
+    <b>O serviço de produtos está indisponível</b>
+    <span>{{ mensagemErro }} Tente de novo em instantes.</span>
+    <button type="button" class="btn btn-outline-dark" (click)="tentarDeNovo()">Tentar de novo</button>
+  </div>
+
+  <div *ngIf="estado === 'erro'" class="estado" role="alert">
+    <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+    <b>Não deu para carregar a lista</b>
+    <span>{{ mensagemErro }}</span>
+    <button type="button" class="btn btn-outline-dark" (click)="tentarDeNovo()">Tentar de novo</button>
+  </div>
+
+  <ng-container *ngIf="estado === 'pronto'">
+    <div *ngIf="!produtos.length && !comFiltro" class="estado">
+      <i class="bi bi-box-seam" aria-hidden="true"></i>
+      <b>Nenhum produto cadastrado</b>
+      <span>Cadastre o primeiro para começar.</span>
+      <a class="btn btn-primary" routerLink="novo">Criar o primeiro produto</a>
+    </div>
+
+    <div *ngIf="!produtos.length && comFiltro" class="estado">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <b>Nenhum produto com esse filtro</b>
+      <span>Mude a busca ou a situação.</span>
+      <button type="button" class="btn btn-outline-dark" (click)="limparFiltros()">Limpar filtros</button>
+    </div>
+
+    <table *ngIf="produtos.length" class="tabela">
+      <caption class="visually-hidden">Produtos cadastrados</caption>
+      <thead>
+        <tr>
+          <th scope="col">Código</th>
+          <th scope="col">Nome</th>
+          <th scope="col">Preço</th>
+          <th scope="col">Situação</th>
+          <th scope="col">Atualizado em</th>
+          <th scope="col"><span class="visually-hidden">Ações</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let produto of produtos">
+          <td data-rotulo="Código">{{ produto.codigo }}</td>
+          <td data-rotulo="Nome"><a class="tabela__nome" [routerLink]="[produto.id]">{{ produto.nome }}</a></td>
+          <td data-rotulo="Preço">{{ produto.preco | moedaBrl }}</td>
+          <td data-rotulo="Situação">
+            <span class="pilula" [ngClass]="produto.situacao === 'ATIVO' ? 'ativa' : 'neutra'">{{ rotulos[produto.situacao] }}</span>
+          </td>
+          <td data-rotulo="Atualizado em">{{ produto.atualizadoEm | dataBr: 'data-hora' }}</td>
+          <td class="tabela__acoes">
+            <a class="btn btn-outline-secondary btn-icone" [routerLink]="[produto.id]" title="Editar" [attr.aria-label]="'Editar ' + produto.nome">
+              <i class="bi bi-pencil" aria-hidden="true"></i>
+            </a>
+            <button *ngIf="produto.situacao === 'ATIVO'; else inativo" type="button" class="btn btn-outline-secondary btn-icone" title="Inativar"
+                    [attr.aria-label]="'Inativar ' + produto.nome" [disabled]="processando" (click)="confirmar('inativar', produto)">
+              <i class="bi bi-pause" aria-hidden="true"></i>
+            </button>
+            <ng-template #inativo>
+              <button type="button" class="btn btn-outline-secondary btn-icone" title="Ativar" [attr.aria-label]="'Ativar ' + produto.nome"
+                      [disabled]="processando" (click)="ativar(produto)">
+                <i class="bi bi-play" aria-hidden="true"></i>
+              </button>
+            </ng-template>
+            <button type="button" class="btn btn-outline-danger btn-icone" title="Excluir" [attr.aria-label]="'Excluir ' + produto.nome"
+                    [disabled]="processando" (click)="confirmar('excluir', produto)">
+              <i class="bi bi-trash" aria-hidden="true"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <nav *ngIf="paginacao && paginacao.totalPaginas > 1" class="paginas" aria-label="Paginação">
+      <button type="button" class="btn btn-outline-secondary btn-icone" aria-label="Página anterior" title="Página anterior"
+              [disabled]="paginacao.pagina <= 1" (click)="irPara(paginacao.pagina - 1)">
+        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="btn btn-outline-secondary btn-icone" *ngFor="let n of paginas" [class.paginas__atual]="n === paginacao.pagina"
+              [attr.aria-current]="n === paginacao.pagina ? 'page' : null" [attr.aria-label]="'Página ' + n" (click)="irPara(n)">
+        {{ n }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary btn-icone" aria-label="Próxima página" title="Próxima página"
+              [disabled]="paginacao.pagina >= paginacao.totalPaginas" (click)="irPara(paginacao.pagina + 1)">
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+      </button>
+    </nav>
+  </ng-container>
+</div>
+
+<app-confirmacao-modal
+  *ngIf="confirmacao"
+  [titulo]="confirmacao.acao === 'excluir' ? 'Excluir produto' : 'Inativar produto'"
+  [mensagem]="confirmacao.acao === 'excluir'
+    ? '«' + confirmacao.produto.nome + '» será excluído e sai das listas. O código fica livre para outro produto.'
+    : '«' + confirmacao.produto.nome + '» deixa de estar ativo. Você pode ativar de novo quando quiser.'"
+  [textoConfirmar]="confirmacao.acao === 'excluir' ? 'Excluir produto' : 'Inativar produto'"
+  [processando]="processando"
+  (confirmar)="executarConfirmacao()"
+  (cancelar)="confirmacao = null"
+></app-confirmacao-modal>

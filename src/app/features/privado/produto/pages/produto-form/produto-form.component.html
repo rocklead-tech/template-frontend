@@ -1,0 +1,132 @@
+<div class="wrap">
+  <app-cabecalho-pagina
+    trilha="Cadastros"
+    pai="Produtos"
+    paiLink="/app/produtos"
+    icone="bi-box-seam"
+    [titulo]="novo ? 'Novo produto' : 'Dados do produto'"
+    [descricao]="novo ? 'Preencha o essencial e salve. Você pode mudar tudo depois.' : 'Altere os dados, a situação ou exclua o produto.'"
+  >
+    <span selo class="pilula" *ngIf="produto" [ngClass]="produto.situacao === 'ATIVO' ? 'ativa' : 'neutra'">{{ rotulos[produto.situacao] }}</span>
+  </app-cabecalho-pagina>
+
+  <div *ngIf="estado === 'carregando'" class="text-center py-5">
+    <span class="spinner-border text-primary" role="status"><span class="visually-hidden">Carregando o produto</span></span>
+  </div>
+
+  <div *ngIf="estado === 'nao-encontrado'" class="estado" role="alert">
+    <i class="bi bi-search" aria-hidden="true"></i>
+    <b>Produto não encontrado</b>
+    <span>Ele pode ter sido excluído.</span>
+    <a class="btn btn-outline-dark" routerLink="/app/produtos">Voltar à lista</a>
+  </div>
+
+  <div *ngIf="estado === 'erro' || estado === 'fora'" class="estado" role="alert">
+    <i class="bi" [ngClass]="estado === 'fora' ? 'bi-plug' : 'bi-exclamation-triangle'" aria-hidden="true"></i>
+    <b>{{ estado === 'fora' ? 'O serviço de produtos está indisponível' : 'Não deu para carregar o produto' }}</b>
+    <span>{{ mensagemCarga }}</span>
+    <button type="button" class="btn btn-outline-dark" (click)="carregar()">Tentar de novo</button>
+  </div>
+
+  <ng-container *ngIf="estado === 'pronto'">
+    <app-mensagem-alerta [(mensagem)]="erro" variante="danger"></app-mensagem-alerta>
+
+    <div class="duas">
+      <form id="form-produto" [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+        <section class="cartao bloco">
+          <h2>Dados do produto</h2>
+          <div class="campos">
+            <div class="s2">
+              <label class="form-label" for="codigo">Código <span class="obrigatorio">*</span></label>
+              <input id="codigo" type="text" class="form-control" formControlName="codigo" [attr.maxlength]="40" autocapitalize="characters"
+                     placeholder="CAN-001" [class.is-invalid]="invalido(form.controls.codigo)" />
+              <app-erro-campo [controle]="form.controls.codigo" [mensagens]="{ emUso: erroCodigo }"></app-erro-campo>
+              <div class="form-text">Gravado em maiúsculas.</div>
+            </div>
+            <div class="s4">
+              <label class="form-label" for="nome">Nome <span class="obrigatorio">*</span></label>
+              <input id="nome" type="text" class="form-control" formControlName="nome" [attr.maxlength]="120"
+                     placeholder="O nome que aparece para todos" [class.is-invalid]="invalido(form.controls.nome)" />
+              <app-erro-campo [controle]="form.controls.nome"></app-erro-campo>
+            </div>
+            <div class="s6">
+              <label class="form-label" for="descricao">Descrição</label>
+              <textarea id="descricao" class="form-control" rows="4" formControlName="descricao" [attr.maxlength]="1000"
+                        [class.is-invalid]="invalido(form.controls.descricao)"></textarea>
+              <app-erro-campo [controle]="form.controls.descricao"></app-erro-campo>
+              <div class="form-text text-end">{{ form.controls.descricao.value.length }} de 1.000</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cartao bloco">
+          <h2>Preço e situação</h2>
+          <div class="campos">
+            <div class="s2">
+              <label class="form-label" for="preco">Preço <span class="obrigatorio">*</span></label>
+              <app-campo-moeda idCampo="preco" formControlName="preco" [invalido]="invalido(form.controls.preco)"></app-campo-moeda>
+              <app-erro-campo [controle]="form.controls.preco" [mensagens]="{ max: 'O preço máximo é R$ 9.999.999.999,99.' }"></app-erro-campo>
+            </div>
+            <div class="s4">
+              <span class="form-label">Situação</span>
+              <div class="situacao">
+                <ng-container *ngIf="produto; else situacaoDoCadastro">
+                  <span>{{ rotulos[produto.situacao] }}</span>
+                  <button *ngIf="produto.situacao === 'ATIVO'; else inativo" type="button" class="btn btn-outline-secondary"
+                          [disabled]="salvando" (click)="confirmacao = 'inativar'">Inativar produto</button>
+                  <ng-template #inativo>
+                    <button type="button" class="btn btn-outline-secondary" [disabled]="salvando" (click)="ativar()">Ativar produto</button>
+                  </ng-template>
+                </ng-container>
+                <ng-template #situacaoDoCadastro><span class="text-muted">O produto é criado como ativo.</span></ng-template>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <p class="small text-muted mt-3 mb-0">Campos com <span class="obrigatorio">*</span> são obrigatórios.</p>
+
+        <div class="acoes-form">
+          <button *ngIf="produto" type="button" class="btn btn-outline-danger acoes-form__excluir" [disabled]="salvando"
+                  (click)="confirmacao = 'excluir'">Excluir produto</button>
+          <a class="btn btn-outline-secondary" routerLink="/app/produtos">Cancelar</a>
+          <button type="submit" class="btn btn-primary" [disabled]="salvando">Salvar produto</button>
+        </div>
+      </form>
+
+      <aside class="lateral">
+        <div class="cartao previa">
+          <h2 class="rotulo">Prévia</h2>
+          <span class="previa__codigo">{{ form.controls.codigo.value.trim().toUpperCase() || 'Código' }}</span>
+          <b class="previa__nome">{{ form.controls.nome.value.trim() || 'Nome do produto' }}</b>
+          <p class="previa__descricao" *ngIf="form.controls.descricao.value.trim()">{{ form.controls.descricao.value }}</p>
+          <span class="previa__preco">{{ form.controls.preco.value === null ? 'R$ 0,00' : (form.controls.preco.value | moedaBrl) }}</span>
+        </div>
+
+        <div class="cartao">
+          <h2 class="rotulo">O que falta</h2>
+          <ul class="checklist">
+            <li *ngFor="let item of pendencias" [class.sim]="item.ok">
+              <i class="bi" [ngClass]="item.ok ? 'bi-check-circle-fill' : 'bi-x-circle-fill'" aria-hidden="true"></i>
+              <span>{{ item.rotulo }}<span class="visually-hidden">: {{ item.ok ? 'preenchido' : 'falta' }}</span></span>
+              <button *ngIf="!item.ok" type="button" class="btn btn-link btn-sm" (click)="focar(item.campo)">Preencher</button>
+            </li>
+          </ul>
+
+        </div>
+      </aside>
+    </div>
+  </ng-container>
+</div>
+
+<app-confirmacao-modal
+  *ngIf="confirmacao && produto"
+  [titulo]="confirmacao === 'excluir' ? 'Excluir produto' : 'Inativar produto'"
+  [mensagem]="confirmacao === 'excluir'
+    ? '«' + produto.nome + '» será excluído e sai das listas. O código fica livre para outro produto.'
+    : '«' + produto.nome + '» deixa de estar ativo. Você pode ativar de novo quando quiser.'"
+  [textoConfirmar]="confirmacao === 'excluir' ? 'Excluir produto' : 'Inativar produto'"
+  [processando]="salvando"
+  (confirmar)="executarConfirmacao()"
+  (cancelar)="confirmacao = null"
+></app-confirmacao-modal>

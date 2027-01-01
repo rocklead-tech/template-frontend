@@ -1,0 +1,49 @@
+<div class="auth-pagina">
+  <div class="text-center mb-4">
+    <div class="auth-marca">
+    <img src="/imagens/logo.svg" alt="" width="56" height="56" />
+    <span class="marca-nome">Template</span>
+  </div>
+    <h1 class="h3">Acesse sua conta</h1>
+    <p class="text-muted mb-0">Escolha como quer acessar a sua conta.</p>
+  </div>
+
+  <div *ngIf="motivo === 'sessao-expirada'" class="alert alert-warning" role="alert">
+    Sua sessão expirou. Entre novamente.
+  </div>
+
+  <div *ngIf="estado === 'carregando'" class="text-center py-4">
+    <span class="spinner-border text-primary" role="status"><span class="visually-hidden">Carregando as formas de entrar</span></span>
+  </div>
+
+  <div *ngIf="estado === 'fora'" class="alert alert-danger text-center" role="alert">
+    <p class="mb-2">O serviço de login está indisponível no momento.</p>
+    <button type="button" class="btn btn-outline-dark" (click)="carregarFormas()">Tentar de novo</button>
+  </div>
+
+  <div *ngIf="estado === 'pronto'" class="d-grid gap-2">
+    <button type="button" class="btn" *ngFor="let botao of botoes; let primeiro = first"
+            [ngClass]="primeiro ? 'btn-primary' : 'btn-outline-primary'" (click)="entrar(botao.forma)">
+      <i class="bi me-2" [ngClass]="botao.icone" aria-hidden="true"></i>{{ botao.texto }}
+    </button>
+
+    <a *ngIf="opcoes.celular" class="btn btn-outline-primary" routerLink="/auth/celular">
+      <i class="bi bi-phone me-2" aria-hidden="true"></i>Entrar pelo celular
+    </a>
+
+    <button *ngIf="opcoes.contaDeTeste" type="button" class="btn" [ngClass]="botoes.length || opcoes.celular ? 'btn-outline-primary' : 'btn-primary'"
+            (click)="entrarComContaDeTeste()">
+      <i class="bi bi-person-badge me-2" aria-hidden="true"></i>Entrar com conta de teste
+    </button>
+
+    <div *ngIf="semNenhumaForma" class="alert alert-info text-center mb-0" role="status">
+      Nenhuma forma de entrar está configurada para este aplicativo.
+    </div>
+  </div>
+
+  <hr class="my-4" />
+
+  <p class="auth-voltar text-center small mb-0">
+    <a routerLink="/"><i class="bi bi-arrow-left" aria-hidden="true"></i>Ir para o início</a>
+  </p>
+</div>

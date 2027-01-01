@@ -1,0 +1,176 @@
+// Site público: topo branco, rodapé escuro e barra de baixo no celular. Cores e variáveis vêm de `styles.scss`.
+.site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site-main { flex: 1 0 auto; }
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: #fff;
+  border-bottom: 1px solid var(--linha);
+}
+
+.topo__linha {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 66px;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  color: var(--tinta);
+  text-decoration: none;
+
+  img { width: 32px; height: 32px; }
+  .marca-nome { font-size: 1.8rem; }
+}
+
+.links {
+  display: none;
+  gap: 32px;
+  margin-left: auto;
+  font-size: .96rem;
+  font-weight: 700;
+
+  a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--tinta);
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 6px;
+      left: 0;
+      height: 2px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .2s;
+    }
+    &:hover::after,
+    &.ativo::after { transform: scaleX(1); }
+  }
+}
+
+.topo__acoes {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 700;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.menu-usuario {
+  min-width: 230px;
+  max-width: 88vw;
+
+  .dropdown-item-text { overflow-wrap: anywhere; }
+}
+
+.termos-cel {
+  margin: 24px 0 0;
+  text-align: center;
+  font-size: .85rem;
+
+  a { display: inline-flex; align-items: center; min-height: 44px; color: var(--suave); }
+}
+
+@media (min-width: 768px) {
+  .topo__linha { gap: 32px; min-height: 82px; }
+  .marca { img { width: 36px; height: 36px; } .marca-nome { font-size: 2.1rem; } }
+  .links { display: flex; }
+  .topo__acoes { margin-left: 0; }
+}
+
+.rodape {
+  flex-shrink: 0;
+  margin-top: 56px;
+  padding: 48px 0 28px;
+  background: var(--rodape);
+  color: #a7a9ac;
+  font-size: .9rem;
+  line-height: 1.9;
+
+  h2 { margin: 0 0 14px; color: #fff; font-size: 1rem; letter-spacing: -.01em; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: #c3c5c8;
+    text-decoration: none;
+
+    &:hover { color: #fff; text-decoration: underline; }
+  }
+}
+
+/* .rodape__area usa a mesma largura do topo e do conteúdo (.wrap) */
+
+.rodape__copy {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  text-align: center;
+  font-size: .82rem;
+}
+
+@media (max-width: 767.98px) {
+  .site-main { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+
+  .barra-baixo {
+    display: flex;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1030;
+    padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid var(--linha);
+  }
+  .barra-baixo__item {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-height: 48px;
+    color: var(--suave);
+    font-size: .68rem;
+    text-decoration: none;
+
+    .bi { font-size: 1.25rem; }
+    &.ativo { color: var(--tinta); font-weight: 700; }
+  }
+}

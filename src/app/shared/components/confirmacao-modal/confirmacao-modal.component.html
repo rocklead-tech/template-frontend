@@ -1,0 +1,19 @@
+<div class="modal fade show d-block modal-escuro" tabindex="-1" role="alertdialog" aria-modal="true" aria-labelledby="confirmacao-titulo" aria-describedby="confirmacao-mensagem">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="confirmacao-titulo">{{ titulo }}</h2>
+        <button type="button" class="btn-close" aria-label="Fechar" [disabled]="processando" (click)="cancelar.emit()"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0" id="confirmacao-mensagem">{{ mensagem }}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" [disabled]="processando" (click)="cancelar.emit()">Cancelar</button>
+        <button type="button" class="btn" [ngClass]="perigo ? 'btn-danger' : 'btn-primary'" [disabled]="processando" (click)="confirmar.emit()">
+          <span *ngIf="processando" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>{{ textoConfirmar }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
